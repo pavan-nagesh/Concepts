@@ -104,48 +104,68 @@ Languages differ in how they implement object-oriented features. These notes use
 
 ---
 
-# 2. OOP at a glance
+# 2. OOP at a Glance
 
-Learn OOP in connected groups rather than memorising a long list of terms.
+Object-Oriented Programming (OOP) can be understood through a set of related concepts and principles. These concepts describe how objects are created, how they interact, how data is managed, and how object-oriented designs are implemented in Java.
 
-## 2.1 Main classification for study
+## 2.1 Classification of Object-Oriented Programming
 
+## 2.1 Classification of Object-Oriented Programming
 ```text
-OBJECT-ORIENTED PROGRAMMING
+OBJECT-ORIENTED PROGRAMMING (OOP)
 |
-+-- A. FUNDAMENTAL BUILDING BLOCKS
++-- 1. FUNDAMENTAL CONCEPTS
 |   +-- Class
 |   +-- Object
-|   +-- State and behaviour
-|   +-- Fields and methods
+|   +-- State
+|   +-- Behaviour
+|   +-- Identity
+|   +-- Attributes (Fields)
+|   +-- Methods
 |   +-- Constructors
 |
-+-- B. FOUR PILLARS / CORE PRINCIPLES
++-- 2. FOUR PILLARS OF OOP
 |   +-- Encapsulation
 |   +-- Inheritance
 |   +-- Polymorphism
 |   +-- Abstraction
 |
-+-- C. OBJECT RELATIONSHIPS
++-- 3. RELATIONSHIPS BETWEEN OBJECTS
 |   +-- Association
 |   +-- Aggregation
 |   +-- Composition
+|   +-- Dependency
+|   +-- Inheritance (IS-A Relationship)
 |
-+-- D. OTHER OBJECT-ORIENTED CONCEPTS
-|   +-- Message passing
++-- 4. SUPPORTING OOP CONCEPTS
+|   +-- Message Passing
 |   +-- Binding
+|   |   +-- Static Binding
+|   |   +-- Dynamic Binding
 |   +-- Coupling
 |   +-- Cohesion
 |
-+-- E. JAVA IMPLEMENTATION
-    +-- Classes and interfaces
-    +-- Constructors and methods
-    +-- Access modifiers
-    +-- OOP-related keywords
-    +-- Packages and references
++-- 5. IMPLEMENTATION OF OOP IN JAVA
+    +-- Classes and Objects
+    +-- Abstract Classes
+    +-- Interfaces
+    +-- Methods and Constructors
+    +-- Access Modifiers
+    +-- Packages
+    +-- Object References
+    +-- OOP-Related Keywords
 ```
+## 2.2 Understanding the Classification
 
-This is a **study classification**, not a formal taxonomy imposed by Java. Books and syllabi may group some topics differently.
+| Category | Purpose |
+|---|---|
+| Fundamental Concepts | Introduces the basic structure and characteristics of objects. |
+| Four Pillars of OOP | Explains the core principles that make object-oriented programming possible. |
+| Object Relationships | Describes how classes and objects are connected and interact. |
+| Supporting OOP Concepts | Explains object communication, method execution, and software design quality. |
+| Java Implementation | Describes the language features used to implement OOP concepts in Java. |
+
+**Note:** This is a structured learning classification, not a universally prescribed formal taxonomy. Some concepts may be grouped differently across textbooks and programming languages.
 
 ## 2.2 The learning order
 
@@ -161,19 +181,6 @@ This is a **study classification**, not a formal taxonomy imposed by Java. Books
 | 8 | Object relationships | Learn how objects are connected. |
 | 9 | Supporting concepts | Learn communication, binding, coupling, and cohesion. |
 | 10 | Java features | Apply keywords, interfaces, packages, and access control. |
-
-## 2.3 The four pillars
-
-| Pillar | Central idea | Simple memory phrase |
-|---|---|---|
-| Encapsulation | Bundle data and methods; control access to internal state. | Protect data |
-| Inheritance | Derive a class from another class. | Extend a class |
-| Polymorphism | Use a common type or operation with different implementations. | Many forms |
-| Abstraction | Expose essential behaviour and hide implementation details. | Show what, hide how |
-
-The four pillars are explained in detail in Section 5.
-
----
 
 # 3. Classes and objects
 
@@ -634,12 +641,63 @@ For complex inheritance hierarchies, study the Java Language Specification's exa
 
 # 5. The four pillars of OOP
 
-The four pillars are the central principles commonly used to explain object-oriented design:
+## Classification of the Four Pillars of OOP in Java
 
-1. Encapsulation
-2. Inheritance
-3. Polymorphism
-4. Abstraction
+```text
+
+OBJECT-ORIENTED PROGRAMMING
+|
++-- 1. ENCAPSULATION
+|   +-- Data Hiding
+|   |   +-- private
+|   |   +-- protected
+|   |   +-- public
+|   +-- Controlled Access
+|   |   +-- Getters
+|   |   +-- Setters
+|   +-- Data Binding
+|   +-- Read-Only / Write-Only Access
+|   +-- Keywords: private, public, protected, final
+|
++-- 2. INHERITANCE
+|   +-- Single Inheritance
+|   +-- Multilevel Inheritance
+|   +-- Hierarchical Inheritance
+|   +-- Multiple Inheritance
+|   +-- Hybrid Inheritance
+|   +-- IS-A Relationship
+|   +-- Keywords: extends, implements, super
+|
++-- 3. POLYMORPHISM
+|   +-- Compile-Time Polymorphism (Static)
+|   |   +-- Method Overloading
+|   |   +-- Constructor Overloading
+|   |
+|   +-- Runtime Polymorphism (Dynamic)
+|       +-- Method Overriding
+|       +-- Dynamic Method Dispatch
+|   +-- Keywords: @Override, super, final
+|
++-- 4. ABSTRACTION
+    +-- Abstract Class
+    |   +-- Abstract Methods
+    |   +-- Concrete Methods
+    +-- Interface
+        +-- Abstract Methods
+        +-- Default Methods
+        +-- Static Methods
+        +-- Private Methods
+    +-- Keywords: abstract, interface, implements
+
+```
+
+The four pillars are the central principles commonly used to explain object-oriented design:
+| Pillar | Central idea | Simple memory phrase |
+|---|---|---|
+|1. Encapsulation | Bundle data and methods; control access to internal state. | Protect data |
+|2. Inheritance | Derive a class from another class. | Extend a class |
+|3. Polymorphism | Use a common type or operation with different implementations. | Many forms |
+|4. Abstraction | Expose essential behaviour and hide implementation details. | Show what, hide how |
 
 Study each pillar separately: definition → need → classification → Java implementation → example → advantages.
 
@@ -2481,6 +2539,7 @@ Private fields prevent unrelated code from changing an object's internal state d
 ### 45. How would you design a simple college canteen system using OOP?
 
 Identify the main entities and responsibilities. Possible classes include `User`, `Student`, `Owner`, `Canteen`, `FoodItem`, `Order`, and `OrderItem`. Use inheritance only where there is a valid IS-A relationship, such as `Student` and `Owner` extending a common `User` class. Use object relationships to connect orders, food items, and canteens. Keep important fields private and expose validated operations.
+**Reference:** [Canteen](https://github.com/pavan-nagesh/Cantin)
 
 ### 46. How do you decide whether something should be a class?
 
