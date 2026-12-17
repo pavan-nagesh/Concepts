@@ -1,1 +1,1865 @@
+# HTML -- Complete Learning Guide
+
+**HyperText Markup Language \| Beginner to Advanced \| Practical
+Learning \| GitHub Notes**
+
+> A structured guide to learning HTML from the fundamentals to modern,
+> accessible, production-ready web pages. Examples are designed to be
+> copied, tested, and modified.
+
+------------------------------------------------------------------------
+
+## Table of Contents
+
+-   [1. Introduction to HTML](#1-introduction-to-html)
+-   [2. How the Web Works](#2-how-the-web-works)
+-   [3. HTML, CSS and JavaScript](#3-html-css-and-javascript)
+-   [4. Is HTML a Programming
+    Language?](#4-is-html-a-programming-language)
+-   [5. How a Browser Processes HTML](#5-how-a-browser-processes-html)
+-   [6. Basic HTML Document Structure](#6-basic-html-document-structure)
+-   [7. Tags, Elements and Attributes](#7-tags-elements-and-attributes)
+-   [8. Classification of HTML
+    Elements](#8-classification-of-html-elements)
+-   [9. Headings and Paragraphs](#9-headings-and-paragraphs)
+-   [10. Text Formatting](#10-text-formatting)
+-   [11. Lists](#11-lists)
+-   [12. Links and File Paths](#12-links-and-file-paths)
+-   [13. Images](#13-images)
+-   [14. Tables](#14-tables)
+-   [15. Forms and Input Controls](#15-forms-and-input-controls)
+-   [16. Semantic HTML](#16-semantic-html)
+-   [17. Audio, Video and Embedded
+    Content](#17-audio-video-and-embedded-content)
+-   [18. HTML Entities and Special
+    Characters](#18-html-entities-and-special-characters)
+-   [19. Metadata and SEO Basics](#19-metadata-and-seo-basics)
+-   [20. Modern and Advanced HTML
+    Elements](#20-modern-and-advanced-html-elements)
+-   [21. Web Components and Custom
+    Elements](#21-web-components-and-custom-elements)
+-   [22. The DOM -- Document Object
+    Model](#22-the-dom--document-object-model)
+-   [23. Accessibility](#23-accessibility)
+-   [24. HTML Security Considerations](#24-html-security-considerations)
+-   [25. Performance and Loading](#25-performance-and-loading)
+-   [26. HTML Best Practices](#26-html-best-practices)
+-   [27. Obsolete and Deprecated
+    Elements](#27-obsolete-and-deprecated-elements)
+-   [28. Practical Projects](#28-practical-projects)
+-   [29. Interview Questions and
+    Answers](#29-interview-questions-and-answers)
+-   [30. Practice Exercises](#30-practice-exercises)
+-   [31. Learning Roadmap](#31-learning-roadmap)
+-   [32. References](#32-references)
+
+------------------------------------------------------------------------
+
+## 1. Introduction to HTML
+
+HTML stands for **HyperText Markup Language**. It is the standard markup
+language used to describe the structure and meaning of content on web
+pages.
+
+HTML tells the browser what content exists: headings, paragraphs,
+images, links, tables, forms, and more.
+
+### Why HTML is important
+
+-   It provides the structure of a web page.
+-   It gives content meaning through elements.
+-   It works with CSS and JavaScript to build websites and web
+    applications.
+-   It supports forms, media, and accessible navigation.
+-   It is a foundational skill for frontend and full-stack development.
+
+### A simple example
+
+``` html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Page</title>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p>I am learning HTML.</p>
+</body>
+</html>
+```
+
+Save the file as `index.html` and open it in a browser.
+
+------------------------------------------------------------------------
+
+## 2. How the Web Works
+
+The web is a system of connected resources accessed through the
+internet. A browser requests a resource from a server and displays the
+response.
+
+### Basic request-response flow
+
+``` text
+User enters a website address
+          |
+          v
+       Browser
+          |
+          | HTTP/HTTPS request
+          v
+        Server
+          |
+          | Response (HTML, CSS, JS, images)
+          v
+       Browser
+          |
+          v
+   Page is rendered for the user
+```
+
+### Important terms
+
+  Term         Meaning
+  ------------ ----------------------------------------------------
+  Browser      Software used to access websites
+  Client       Application making a request, commonly the browser
+  Server       Computer or service that responds to requests
+  URL          Address of a resource
+  HTTP         Protocol used to transfer web resources
+  HTTPS        HTTP protected with TLS encryption
+  HTML         Describes page structure
+  CSS          Controls presentation
+  JavaScript   Adds behaviour and interactivity
+
+------------------------------------------------------------------------
+
+## 3. HTML, CSS and JavaScript
+
+The three core frontend technologies have different responsibilities.
+
+  -----------------------------------------------------------------------
+  Technology              Main responsibility     Example
+  ----------------------- ----------------------- -----------------------
+  HTML                    Structure and meaning   A heading, form or
+                                                  image
+
+  CSS                     Presentation and layout Colour, spacing and
+                                                  responsive layout
+
+  JavaScript              Behaviour and logic     Validate a form or
+                                                  update a cart
+  -----------------------------------------------------------------------
+
+``` text
+          WEB PAGE
+             |
+     +-------+-------+
+     |       |       |
+    HTML    CSS  JavaScript
+     |       |       |
+  Structure Style  Behaviour
+```
+
+### Example using all three
+
+``` html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technology Roles</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    button { padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <h1 id="message">Welcome</h1>
+  <button id="changeButton" type="button">Change message</button>
+
+  <script>
+    document.querySelector("#changeButton").addEventListener("click", () => {
+      document.querySelector("#message").textContent = "HTML, CSS and JavaScript work together!";
+    });
+  </script>
+</body>
+</html>
+```
+
+------------------------------------------------------------------------
+
+## 4. Is HTML a Programming Language?
+
+HTML is a **markup language**, not a general-purpose programming
+language.
+
+A programming language normally provides features such as variables,
+conditions, loops, and computation. HTML marks up content and describes
+its structure. It does not provide general-purpose programming logic by
+itself.
+
+  -----------------------------------------------------------------------
+  HTML                                Programming language
+  ----------------------------------- -----------------------------------
+  Describes document structure        Expresses computation and logic
+
+  Uses elements and attributes        Commonly uses variables, functions
+                                      and control flow
+
+  Is declarative markup               Often procedural, object-oriented
+                                      or functional
+
+  Example: `<p>Hello</p>`             Example: `if (score > 50) { ... }`
+  -----------------------------------------------------------------------
+
+HTML is still essential in programming and software development.
+
+------------------------------------------------------------------------
+
+## 5. How a Browser Processes HTML
+
+A browser downloads HTML and parses it into a document structure called
+the **DOM (Document Object Model)**. It also processes CSS and
+JavaScript and uses these resources to display the page.
+
+``` text
+HTML source
+    |
+    v
+HTML parser
+    |
+    v
+DOM tree -------- CSS files
+    |                 |
+    |              CSSOM
+    |                 |
+    +--------+--------+
+             |
+             v
+       Render tree
+             |
+             v
+          Layout
+             |
+             v
+           Paint
+             |
+             v
+          Display
+```
+
+This is a simplified model. Real browsers can perform some work in
+parallel and optimise rendering.
+
+------------------------------------------------------------------------
+
+## 6. Basic HTML Document Structure
+
+A standard HTML document contains a doctype declaration, the root `html`
+element, a `head`, and a `body`.
+
+``` html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Title</title>
+</head>
+<body>
+  <header>
+    <h1>Website Name</h1>
+  </header>
+
+  <main>
+    <p>Main page content goes here.</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Website Name</p>
+  </footer>
+</body>
+</html>
+```
+
+### Main parts
+
+  -----------------------------------------------------------------------
+  Part                                Purpose
+  ----------------------------------- -----------------------------------
+  `<!DOCTYPE html>`                   Declares an HTML document using the
+                                      modern HTML standard
+
+  `<html>`                            Root element
+
+  `<head>`                            Metadata and resource references
+
+  `<meta charset="UTF-8">`            Declares character encoding
+
+  Viewport meta                       Helps the page use the device
+                                      viewport correctly
+
+  `<title>`                           Browser tab title and a useful
+                                      search-result title source
+
+  `<body>`                            Visible page content
+  -----------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 7. Tags, Elements and Attributes
+
+These terms are related but not identical.
+
+### Tag
+
+A tag is the markup syntax inside angle brackets.
+
+``` html
+<p>
+```
+
+### Element
+
+An element includes the opening tag, content, and closing tag where
+applicable.
+
+``` html
+<p>This is a paragraph.</p>
+```
+
+### Attribute
+
+An attribute provides additional information or configuration for an
+element.
+
+``` html
+<a href="https://developer.mozilla.org/">MDN Web Docs</a>
+```
+
+Here, `href` is an attribute.
+
+### Anatomy of an element
+
+``` text
+       opening tag        closing tag
+            |                  |
+            v                  v
+        <p class="note">Hello</p>
+             |          |
+             |          +-- content
+             +-- attribute
+```
+
+### Common attribute categories
+
+  Category                           Examples
+  ---------------------------------- --------------------------------------------
+  Global attributes                  `id`, `class`, `title`, `lang`, `hidden`
+  Link attributes                    `href`, `target`, `rel`
+  Image attributes                   `src`, `alt`, `width`, `height`
+  Form attributes                    `name`, `value`, `required`, `placeholder`
+  Accessibility-related attributes   `aria-label`, `aria-expanded`
+
+Global attributes can be used on many HTML elements. Some attributes are
+specific to particular elements.
+
+------------------------------------------------------------------------
+
+## 8. Classification of HTML Elements
+
+HTML elements can be grouped in several useful ways. These
+classifications describe different aspects of elements; they are not all
+mutually exclusive.
+
+### 8.1 By content and behaviour
+
+**Block-level behaviour** and **inline behaviour** are common CSS
+display concepts. Many familiar HTML elements have default display
+values that follow these patterns, but CSS can change them.
+
+  Common block elements   Common inline elements
+  ----------------------- ------------------------
+  `<div>`                 `<span>`
+  `<p>`                   `<a>`
+  `<h1>`--`<h6>`          `<strong>`
+  `<section>`             `<em>`
+  `<ul>`                  `<img>`
+
+``` html
+<div>
+  <h2>Menu</h2>
+  <p>Fresh food is available.</p>
+</div>
+
+<p>Visit our <a href="/menu.html">menu</a> today.</p>
+```
+
+### 8.2 By closing behaviour
+
+  -----------------------------------------------------------------------
+  Type                    Description             Examples
+  ----------------------- ----------------------- -----------------------
+  Normal elements         Have opening and        `<p>Text</p>`
+                          closing tags            
+
+  Void elements           Cannot have child       `<img>`, `<br>`,
+                          content and have no     `<hr>`, `<input>`,
+                          closing tag             `<meta>`, `<link>`
+  -----------------------------------------------------------------------
+
+### 8.3 By semantic meaning
+
+  -----------------------------------------------------------------------
+  Type                    Purpose                 Examples
+  ----------------------- ----------------------- -----------------------
+  Semantic                Communicates meaning or `<main>`, `<article>`,
+                          purpose                 `<nav>`
+
+  Generic                 Provides a container    `<div>`, `<span>`
+                          without built-in        
+                          semantic meaning        
+  -----------------------------------------------------------------------
+
+### 8.4 By purpose
+
+``` text
+HTML ELEMENTS
+|
++-- Document structure
+|   +-- html, head, body
+|
++-- Text content
+|   +-- h1-h6, p, strong, em
+|
++-- Grouping content
+|   +-- div, section, article
+|
++-- Lists
+|   +-- ul, ol, li, dl
+|
++-- Media
+|   +-- img, audio, video
+|
++-- Tables
+|   +-- table, tr, th, td
+|
++-- Forms
+|   +-- form, input, label, button
+|
++-- Interactive
+    +-- details, summary, dialog
+```
+
+------------------------------------------------------------------------
+
+## 9. Headings and Paragraphs
+
+HTML provides six heading levels, from `<h1>` to `<h6>`. Use them to
+organise the page into a meaningful hierarchy.
+
+``` html
+<h1>Campus Cravings</h1>
+<h2>Food Categories</h2>
+<h3>Snacks</h3>
+<h4>South Indian Snacks</h4>
+
+<p>Choose your favourite food from the menu.</p>
+<p>Orders are prepared after confirmation.</p>
+```
+
+### Good heading structure
+
+-   Use headings according to the content hierarchy.
+-   Do not choose a heading level only because of its default visual
+    size.
+-   Use CSS to change appearance.
+-   Do not skip levels without a structural reason.
+-   A page should have a clear main heading where appropriate.
+
+### Line break and thematic break
+
+``` html
+<p>First line<br>Second line</p>
+<hr>
+<p>A new topic begins after the divider.</p>
+```
+
+Use `<br>` for a meaningful line break within text, not to create page
+spacing. Use CSS for spacing.
+
+------------------------------------------------------------------------
+
+## 10. Text Formatting
+
+HTML includes elements that communicate emphasis, importance,
+annotations, and other text meanings.
+
+  Element          Meaning
+  ---------------- ------------------------------------------------------
+  `<strong>`       Strong importance
+  `<em>`           Stress emphasis
+  `<b>`            Draws attention without adding importance
+  `<i>`            Text set apart from normal prose
+  `<u>`            Non-textual annotation, commonly rendered underlined
+  `<mark>`         Highlighted or relevant text
+  `<small>`        Side comments or small print
+  `<del>`          Deleted text
+  `<ins>`          Inserted text
+  `<sub>`          Subscript
+  `<sup>`          Superscript
+  `<code>`         Short code fragment
+  `<pre>`          Preformatted text
+  `<blockquote>`   Extended quotation
+  `<q>`            Short inline quotation
+  `<abbr>`         Abbreviation
+
+``` html
+<p><strong>Important:</strong> Confirm your order before payment.</p>
+<p>Please <em>carefully</em> check your details.</p>
+<p>Price: <del>₹100</del> <ins>₹80</ins></p>
+<p>Water formula: H<sub>2</sub>O</p>
+<p>Power: 2<sup>3</sup></p>
+<p>Use <code>index.html</code> as the main page file.</p>
+
+<blockquote>
+  Good design makes information easier to understand.
+</blockquote>
+```
+
+Choose elements for their meaning, not merely for their default visual
+appearance.
+
+------------------------------------------------------------------------
+
+## 11. Lists
+
+HTML supports ordered, unordered, and description lists.
+
+### Unordered list
+
+Use `<ul>` when item order is not important.
+
+``` html
+<ul>
+  <li>Idli</li>
+  <li>Dosa</li>
+  <li>Vada</li>
+</ul>
+```
+
+### Ordered list
+
+Use `<ol>` when sequence or ranking matters.
+
+``` html
+<ol>
+  <li>Choose a canteen.</li>
+  <li>Select food items.</li>
+  <li>Review the cart.</li>
+  <li>Place the order.</li>
+</ol>
+```
+
+### Description list
+
+Use `<dl>` for terms and their descriptions.
+
+``` html
+<dl>
+  <dt>HTML</dt>
+  <dd>Defines the structure of web content.</dd>
+
+  <dt>CSS</dt>
+  <dd>Controls the presentation of web content.</dd>
+</dl>
+```
+
+### Nested lists
+
+``` html
+<ul>
+  <li>Food
+    <ul>
+      <li>Breakfast</li>
+      <li>Lunch</li>
+    </ul>
+  </li>
+  <li>Drinks</li>
+</ul>
+```
+
+------------------------------------------------------------------------
+
+## 12. Links and File Paths
+
+The `<a>` element creates hyperlinks.
+
+### External link
+
+``` html
+<a href="https://developer.mozilla.org/">Learn HTML at MDN</a>
+```
+
+### Open in a new tab
+
+``` html
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">
+  Visit example
+</a>
+```
+
+### Internal page link
+
+``` html
+<a href="about.html">About</a>
+```
+
+### Link to a section
+
+``` html
+<a href="#contact">Go to contact section</a>
+
+<section id="contact">
+  <h2>Contact</h2>
+</section>
+```
+
+### Email and telephone links
+
+``` html
+<a href="mailto:hello@example.com">Send email</a>
+<a href="tel:+911234567890">Call us</a>
+```
+
+### File paths
+
+Assume this project structure:
+
+``` text
+website/
+|
++-- index.html
++-- about.html
+|
++-- pages/
+|   +-- contact.html
+|
++-- images/
+    +-- logo.png
+```
+
+  Path                   Meaning
+  ---------------------- -------------------------------------
+  `about.html`           File in the current directory
+  `pages/contact.html`   File inside the `pages` directory
+  `../index.html`        Move up one directory
+  `images/logo.png`      Image inside the `images` directory
+  `/assets/logo.png`     Path from the site root
+
+Relative paths are resolved from the location of the current document or
+stylesheet, depending on where the path is used.
+
+------------------------------------------------------------------------
+
+## 13. Images
+
+Use `<img>` to embed an image.
+
+``` html
+<img
+  src="images/masala-dosa.jpg"
+  alt="Masala dosa served on a plate"
+  width="400"
+  height="300"
+>
+```
+
+### Important attributes
+
+  -----------------------------------------------------------------------
+  Attribute                           Purpose
+  ----------------------------------- -----------------------------------
+  `src`                               Image resource URL or path
+
+  `alt`                               Text alternative
+
+  `width` and `height`                Intrinsic display dimensions
+
+  `loading="lazy"`                    Defers loading until the image is
+                                      near the viewport
+
+  `srcset`                            Provides alternative image sources
+                                      for different conditions
+
+  `sizes`                             Helps the browser choose an
+                                      appropriate source from `srcset`
+  -----------------------------------------------------------------------
+
+### Decorative images
+
+For a purely decorative image, use an empty alternative text:
+
+``` html
+<img src="images/decoration.svg" alt="">
+```
+
+### Responsive image example
+
+``` html
+<img
+  src="images/food-800.jpg"
+  srcset="images/food-400.jpg 400w, images/food-800.jpg 800w"
+  sizes="(max-width: 600px) 100vw, 50vw"
+  alt="A freshly prepared meal"
+  width="800"
+  height="600"
+>
+```
+
+Provide meaningful alternative text when the image communicates
+information. Do not put important text only inside an image.
+
+------------------------------------------------------------------------
+
+## 14. Tables
+
+Use tables for tabular data, not for page layout.
+
+### Basic table
+
+``` html
+<table>
+  <caption>Food Menu</caption>
+  <thead>
+    <tr>
+      <th scope="col">Item</th>
+      <th scope="col">Category</th>
+      <th scope="col">Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Idli</td>
+      <td>Breakfast</td>
+      <td>₹30</td>
+    </tr>
+    <tr>
+      <td>Dosa</td>
+      <td>Breakfast</td>
+      <td>₹50</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+### Important table elements
+
+  Element       Purpose
+  ------------- ----------------------------
+  `<table>`     Table container
+  `<caption>`   Table title or description
+  `<thead>`     Header rows
+  `<tbody>`     Main data rows
+  `<tfoot>`     Summary/footer rows
+  `<tr>`        Table row
+  `<th>`        Header cell
+  `<td>`        Data cell
+
+### `colspan` and `rowspan`
+
+``` html
+<table>
+  <tr>
+    <th scope="col">Student</th>
+    <th scope="col">Department</th>
+    <th scope="col">Year</th>
+  </tr>
+  <tr>
+    <td>Rahul</td>
+    <td rowspan="2">CSE</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>Priya</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td colspan="3">Total students: 2</td>
+  </tr>
+</table>
+```
+
+-   `colspan` makes a cell span multiple columns.
+-   `rowspan` makes a cell span multiple rows.
+-   Use `scope="col"` or `scope="row"` to clarify header relationships.
+
+------------------------------------------------------------------------
+
+## 15. Forms and Input Controls
+
+Forms collect information from users and submit it for processing.
+
+### Basic form
+
+``` html
+<form action="/register" method="post">
+  <label for="student-name">Full name</label>
+  <input
+    type="text"
+    id="student-name"
+    name="studentName"
+    autocomplete="name"
+    required
+  >
+
+  <label for="student-email">Email</label>
+  <input
+    type="email"
+    id="student-email"
+    name="email"
+    autocomplete="email"
+    required
+  >
+
+  <button type="submit">Register</button>
+</form>
+```
+
+### Common input types
+
+  Type               Purpose
+  ------------------ -------------------------
+  `text`             Single-line text
+  `password`         Password entry
+  `email`            Email address
+  `number`           Numeric input
+  `tel`              Telephone number
+  `url`              Web address
+  `date`             Date
+  `time`             Time
+  `datetime-local`   Local date and time
+  `month`            Month and year
+  `week`             Week and year
+  `checkbox`         Independent selection
+  `radio`            One choice from a group
+  `file`             File selection
+  `range`            Range control
+  `color`            Colour picker
+  `submit`           Form submission control
+  `reset`            Reset form controls
+
+### Select, textarea and radio controls
+
+``` html
+<form>
+  <label for="department">Department</label>
+  <select id="department" name="department">
+    <option value="">Choose a department</option>
+    <option value="cse">Computer Science</option>
+    <option value="ece">Electronics</option>
+  </select>
+
+  <fieldset>
+    <legend>Study year</legend>
+    <label><input type="radio" name="year" value="2"> Second year</label>
+    <label><input type="radio" name="year" value="3"> Third year</label>
+  </fieldset>
+
+  <label for="feedback">Feedback</label>
+  <textarea id="feedback" name="feedback" rows="4"></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+```
+
+### GET and POST
+
+  -----------------------------------------------------------------------
+  Method                              Typical use
+  ----------------------------------- -----------------------------------
+  `GET`                               Requests data; form values are
+                                      commonly included in the URL query
+                                      string
+
+  `POST`                              Sends data in the request body;
+                                      commonly used for creating or
+                                      changing data
+  -----------------------------------------------------------------------
+
+Neither method replaces server-side validation or access control. Use
+HTTPS for sensitive data.
+
+### Useful form attributes
+
+-   `required` -- requires a value before normal submission.
+-   `placeholder` -- displays a hint; it is not a replacement for a
+    label.
+-   `min` and `max` -- constrain supported numeric/date controls.
+-   `minlength` and `maxlength` -- constrain text length.
+-   `pattern` -- specifies a validation pattern for supported text
+    inputs.
+-   `autocomplete` -- communicates the expected kind of value.
+-   `disabled` -- disables a control.
+-   `readonly` -- prevents editing for supported controls while allowing
+    the value to be submitted.
+
+Browser validation improves usability, but the server must validate
+submitted data independently.
+
+------------------------------------------------------------------------
+
+## 16. Semantic HTML
+
+Semantic HTML uses elements that describe the role of their content.
+
+### Common semantic elements
+
+  Element          Meaning
+  ---------------- ------------------------------------------------
+  `<header>`       Introductory content for a page or section
+  `<nav>`          Navigation links
+  `<main>`         Main content of the document
+  `<section>`      Thematic section
+  `<article>`      Self-contained composition
+  `<aside>`        Complementary content
+  `<footer>`       Footer for a page or section
+  `<figure>`       Self-contained content such as an illustration
+  `<figcaption>`   Caption for a figure
+  `<time>`         Date or time value
+
+### Semantic page structure
+
+``` html
+<body>
+  <header>
+    <h1>Campus Cravings</h1>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/menu.html">Menu</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Today's Specials</h2>
+      <article>
+        <h3>Masala Dosa</h3>
+        <p>Freshly prepared and served hot.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Cravings</p>
+  </footer>
+</body>
+```
+
+### Semantic versus non-semantic elements
+
+  Semantic      Generic
+  ------------- ------------------------------
+  `<main>`      `<div>`
+  `<nav>`       `<div>`
+  `<article>`   `<div>`
+  `<button>`    `<span>` with click handling
+
+Prefer a native semantic element when it matches the purpose. A `<div>`
+is appropriate when no more meaningful element fits.
+
+------------------------------------------------------------------------
+
+## 17. Audio, Video and Embedded Content
+
+### Audio
+
+``` html
+<audio controls>
+  <source src="media/announcement.mp3" type="audio/mpeg">
+  <source src="media/announcement.ogg" type="audio/ogg">
+  Your browser does not support the audio element.
+</audio>
+```
+
+### Video
+
+``` html
+<video controls width="640" height="360" poster="images/video-cover.jpg">
+  <source src="media/canteen-tour.mp4" type="video/mp4">
+  <track
+    kind="captions"
+    src="media/captions-en.vtt"
+    srclang="en"
+    label="English"
+    default
+  >
+  Your browser does not support the video element.
+</video>
+```
+
+### Iframe
+
+An iframe embeds another browsing context.
+
+``` html
+<iframe
+  src="https://www.example.com/"
+  title="Example website"
+  width="600"
+  height="400"
+  loading="lazy"
+  sandbox
+></iframe>
+```
+
+Use a descriptive `title`. Apply an appropriate `sandbox` policy when
+embedding content that should be restricted. Some embedded services
+require specific permissions, so configure sandbox permissions
+deliberately.
+
+------------------------------------------------------------------------
+
+## 18. HTML Entities and Special Characters
+
+Some characters have special meaning in HTML syntax. Character
+references allow them to be displayed as text.
+
+  Character            Named entity   Numeric reference
+  -------------------- -------------- -------------------
+  `<`                  `&lt;`         `&#60;`
+  `>`                  `&gt;`         `&#62;`
+  `&`                  `&amp;`        `&#38;`
+  `"`                  `&quot;`       `&#34;`
+  Non-breaking space   `&nbsp;`       `&#160;`
+  ©                    `&copy;`       `&#169;`
+  ₹                    `&#8377;`      `&#8377;`
+
+``` html
+<p>Use &lt;h1&gt; for a main heading.</p>
+<p>Tom &amp; Jerry</p>
+<p>&copy; 2026 Campus Cravings</p>
+<p>Price: &#8377;50</p>
+```
+
+Use UTF-8 and declare it in the document head. Character references are
+not needed for every non-ASCII character when UTF-8 is used.
+
+------------------------------------------------------------------------
+
+## 19. Metadata and SEO Basics
+
+Metadata provides information about the document. Most metadata is
+placed inside `<head>`.
+
+``` html
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cravings | College Food Ordering</title>
+  <meta
+    name="description"
+    content="Browse campus food menus and place canteen orders online."
+  >
+  <link rel="canonical" href="https://example.com/">
+  <link rel="icon" href="/favicon.ico">
+</head>
+```
+
+### Important metadata
+
+  Element/attribute           Purpose
+  --------------------------- ---------------------------------------------------
+  `<title>`                   Descriptive page title
+  `meta charset`              Character encoding
+  `meta name="viewport"`      Responsive viewport configuration
+  `meta name="description"`   Short page description
+  Canonical link              Identifies the preferred URL for equivalent pages
+  Favicon link                Identifies a browser/site icon
+
+### SEO-friendly HTML practices
+
+-   Give each page a useful, descriptive title.
+-   Write accurate headings and page content.
+-   Use meaningful link text.
+-   Add useful alternative text to informative images.
+-   Use semantic HTML.
+-   Make pages accessible and mobile-friendly.
+-   Avoid keyword stuffing and duplicate or misleading metadata.
+
+Metadata can help search engines understand a page, but it does not
+guarantee rankings or a particular search-result display.
+
+------------------------------------------------------------------------
+
+## 20. Modern and Advanced HTML Elements
+
+HTML includes elements for disclosure widgets, dialogs, templates, and
+other interactive patterns.
+
+### Details and summary
+
+``` html
+<details>
+  <summary>What is HTML?</summary>
+  <p>HTML describes the structure and meaning of web content.</p>
+</details>
+```
+
+### Dialog
+
+``` html
+<dialog id="notice">
+  <h2>Order confirmed</h2>
+  <p>Your order has been received.</p>
+  <form method="dialog">
+    <button>Close</button>
+  </form>
+</dialog>
+
+<button type="button" onclick="document.querySelector('#notice').showModal()">
+  Show notice
+</button>
+```
+
+For production code, attach event listeners from JavaScript rather than
+placing complex behaviour in inline event attributes.
+
+### Progress and meter
+
+``` html
+<label for="order-progress">Order progress</label>
+<progress id="order-progress" value="60" max="100">60%</progress>
+
+<label for="stock-level">Stock level</label>
+<meter id="stock-level" min="0" max="100" value="75">75%</meter>
+```
+
+`progress` represents task completion. `meter` represents a scalar
+measurement within a known range.
+
+### Template
+
+``` html
+<template id="menu-item-template">
+  <article class="menu-item">
+    <h2></h2>
+    <p></p>
+  </article>
+</template>
+```
+
+A template's contents are not rendered until code clones or otherwise
+uses them.
+
+### Popover
+
+``` html
+<button popovertarget="help-popover">Help</button>
+
+<div id="help-popover" popover>
+  <p>Select an item to see its details.</p>
+</div>
+```
+
+The popover attribute provides a browser-managed way to show and hide
+content.
+
+------------------------------------------------------------------------
+
+## 21. Web Components and Custom Elements
+
+Web Components are browser technologies for creating reusable custom
+elements. Their main building blocks include:
+
+1.  Custom elements
+2.  Shadow DOM
+3.  HTML templates and slots
+
+### Simple custom element
+
+``` html
+<user-greeting></user-greeting>
+
+<script>
+  class UserGreeting extends HTMLElement {
+    connectedCallback() {
+      this.textContent = "Welcome to the application!";
+    }
+  }
+
+  customElements.define("user-greeting", UserGreeting);
+</script>
+```
+
+Custom element names must contain a hyphen. In larger applications,
+consider lifecycle behaviour, attributes, accessibility, and
+encapsulated styling.
+
+### Shadow DOM concept
+
+Shadow DOM provides an encapsulated DOM subtree for a component. It can
+help prevent component styles and structure from unintentionally
+affecting the surrounding page.
+
+------------------------------------------------------------------------
+
+## 22. The DOM -- Document Object Model
+
+The DOM is a programming interface that represents an HTML document as a
+tree of objects. JavaScript can read and update this structure.
+
+### Example HTML
+
+``` html
+<body>
+  <main>
+    <h1>Menu</h1>
+    <p>Today's food items</p>
+  </main>
+</body>
+```
+
+### Simplified DOM tree
+
+``` text
+Document
+  |
+  +-- html
+       |
+       +-- head
+       |
+       +-- body
+            |
+            +-- main
+                 |
+                 +-- h1
+                 |    +-- "Menu"
+                 |
+                 +-- p
+                      +-- "Today's food items"
+```
+
+### Selecting and changing elements
+
+``` html
+<h1 id="heading">Welcome</h1>
+<button id="updateButton" type="button">Update</button>
+
+<script>
+  const heading = document.querySelector("#heading");
+  const button = document.querySelector("#updateButton");
+
+  button.addEventListener("click", () => {
+    heading.textContent = "Welcome to Campus Cravings!";
+  });
+</script>
+```
+
+Useful DOM methods include:
+
+  Method/property        Purpose
+  ---------------------- ------------------------------------
+  `querySelector()`      Selects the first matching element
+  `querySelectorAll()`   Selects all matching elements
+  `getElementById()`     Selects an element by ID
+  `createElement()`      Creates an element
+  `append()`             Adds nodes or text
+  `remove()`             Removes an element
+  `textContent`          Reads or sets text content
+  `classList`            Manages CSS classes
+
+Prefer `textContent` for inserting plain text. Do not place untrusted
+user input into `innerHTML`.
+
+------------------------------------------------------------------------
+
+## 23. Accessibility
+
+Web accessibility means designing websites so people with different
+abilities can use them.
+
+### Core practices
+
+-   Use semantic HTML elements.
+-   Provide labels for form controls.
+-   Add meaningful alternative text to informative images.
+-   Ensure keyboard access to interactive controls.
+-   Use visible focus indicators.
+-   Maintain sufficient colour contrast.
+-   Use headings in a logical hierarchy.
+-   Give iframes descriptive titles.
+-   Do not communicate meaning using colour alone.
+
+### Accessible form example
+
+``` html
+<form>
+  <label for="email">Email address</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    autocomplete="email"
+    required
+  >
+  <button type="submit">Continue</button>
+</form>
+```
+
+### Accessible image example
+
+``` html
+<img src="images/canteen-counter.jpg" alt="The serving counter inside the college canteen">
+```
+
+### ARIA
+
+ARIA (Accessible Rich Internet Applications) adds accessibility
+semantics when native HTML does not provide the required information.
+
+Use native HTML elements first. Do not add ARIA attributes unnecessarily
+or use ARIA to replace correct semantic elements.
+
+------------------------------------------------------------------------
+
+## 24. HTML Security Considerations
+
+HTML alone does not secure a web application. Security also depends on
+server-side code, browser behaviour, HTTP headers, authentication, and
+safe handling of data.
+
+### Important practices
+
+-   Escape or safely encode untrusted content before inserting it into
+    HTML.
+-   Avoid inserting untrusted strings using `innerHTML`.
+-   Validate data on the server, even when HTML form validation is
+    present.
+-   Use HTTPS.
+-   Set an appropriate Content Security Policy (CSP) using HTTP headers.
+-   Avoid embedding untrusted pages without a carefully considered
+    iframe sandbox.
+-   Use safe link handling when opening external pages in new tabs.
+-   Do not place secrets, passwords, or private API keys in HTML or
+    frontend JavaScript.
+
+### Safer text insertion
+
+``` javascript
+const message = document.querySelector("#message");
+const userInput = "<img src=x onerror=alert(1)>";
+
+// Inserts the value as text rather than parsing it as HTML.
+message.textContent = userInput;
+```
+
+Client-side checks improve the user experience; they are not a security
+boundary.
+
+------------------------------------------------------------------------
+
+## 25. Performance and Loading
+
+Well-structured HTML can help browsers load and display pages
+efficiently.
+
+### Useful practices
+
+-   Include image `width` and `height` to help reserve layout space.
+-   Lazy-load off-screen images where appropriate.
+-   Avoid lazy-loading the main above-the-fold image.
+-   Use responsive images when multiple sizes are available.
+-   Keep the document structure understandable.
+-   Load scripts with suitable `defer` or `async` behaviour.
+-   Avoid unnecessary third-party embeds.
+
+### Script loading
+
+``` html
+<!-- Classic script: downloaded in parallel and executed after parsing -->
+<script src="js/app.js" defer></script>
+
+<!-- Classic script: downloaded in parallel and executed when ready -->
+<script src="js/analytics.js" async></script>
+
+<!-- JavaScript module -->
+<script type="module" src="js/main.js"></script>
+```
+
+  -----------------------------------------------------------------------
+  Attribute                           General behaviour
+  ----------------------------------- -----------------------------------
+  `defer`                             For classic external scripts,
+                                      executes after HTML parsing and
+                                      preserves document order
+
+  `async`                             Executes when the script is ready;
+                                      execution order is not guaranteed
+
+  `type="module"`                     Loads a JavaScript module; module
+                                      scripts are deferred by default
+  -----------------------------------------------------------------------
+
+Choose based on script dependencies. A script that depends on the DOM or
+another script often needs `defer` or module loading.
+
+------------------------------------------------------------------------
+
+## 26. HTML Best Practices
+
+### Code quality checklist
+
+-   [ ] Start with `<!DOCTYPE html>`.
+-   [ ] Set the document language using `lang`.
+-   [ ] Declare UTF-8 character encoding.
+-   [ ] Include a viewport meta element.
+-   [ ] Give the page a descriptive title.
+-   [ ] Use semantic elements where appropriate.
+-   [ ] Indent nested elements consistently.
+-   [ ] Use lowercase element and attribute names.
+-   [ ] Quote attribute values.
+-   [ ] Use unique IDs within a document.
+-   [ ] Associate labels with form controls.
+-   [ ] Add suitable image alternative text.
+-   [ ] Use tables only for tabular data.
+-   [ ] Keep CSS and JavaScript in separate files for maintainability
+    when appropriate.
+-   [ ] Validate the HTML.
+-   [ ] Test keyboard navigation and responsive layouts.
+
+### Recommended project structure
+
+``` text
+campus-cravings/
+|
++-- index.html
+|
++-- pages/
+|   +-- menu.html
+|   +-- login.html
+|   +-- contact.html
+|
++-- css/
+|   +-- style.css
+|
++-- js/
+|   +-- app.js
+|
++-- assets/
+    +-- images/
+    +-- icons/
+```
+
+For a larger application, keep frontend and backend responsibilities
+separate. HTML belongs in the frontend.
+
+------------------------------------------------------------------------
+
+## 27. Obsolete and Deprecated Elements
+
+Avoid obsolete elements in new projects. Use CSS and modern semantic
+HTML instead.
+
+  -----------------------------------------------------------------------
+  Avoid                               Prefer
+  ----------------------------------- -----------------------------------
+  `<font>`                            CSS `font-family`, `font-size`,
+                                      `color`
+
+  `<center>`                          CSS layout and `text-align`
+
+  `<marquee>`                         CSS animation, when motion is
+                                      appropriate
+
+  `<big>`                             CSS font sizing
+
+  `<strike>`                          `<s>` or `<del>`, depending on
+                                      meaning
+
+  `<frameset>`                        Modern document layout and, where
+                                      appropriate, `<iframe>`
+  -----------------------------------------------------------------------
+
+Some older elements may still appear in legacy code. Understand them
+when maintaining older websites, but do not use them for new
+development.
+
+------------------------------------------------------------------------
+
+## 28. Practical Projects
+
+Build small projects to connect HTML concepts with real web development.
+
+### Project 1: Personal profile page
+
+**Concepts:** headings, paragraphs, images, links, lists.
+
+Requirements: - Add your name and introduction. - Add an image with
+suitable alternative text. - Add skills using a list. - Add links to
+your GitHub and portfolio.
+
+### Project 2: College timetable
+
+**Concepts:** tables, captions, table headers, rows and columns.
+
+Requirements: - Create a weekly timetable. - Use `<thead>` and
+`<tbody>`. - Use header cells with suitable scope. - Use `rowspan` or
+`colspan` only where needed.
+
+### Project 3: Student registration form
+
+**Concepts:** forms, labels, input types, select, radio buttons and
+validation attributes.
+
+Requirements: - Collect name and email. - Add department and year
+controls. - Add required fields. - Use labels and fieldsets correctly.
+
+### Project 4: Campus canteen menu
+
+**Concepts:** semantic layout, images, lists, tables and links.
+
+``` html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cravings | Menu</title>
+</head>
+<body>
+  <header>
+    <h1>Campus Cravings</h1>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="menu">
+      <h2>Today's Menu</h2>
+
+      <article>
+        <h3>Masala Dosa</h3>
+        <img
+          src="images/masala-dosa.jpg"
+          alt="Masala dosa served with chutney"
+          width="320"
+          height="220"
+        >
+        <p>Price: ₹50</p>
+      </article>
+
+      <article>
+        <h3>Idli</h3>
+        <img
+          src="images/idli.jpg"
+          alt="Steamed idli served with chutney"
+          width="320"
+          height="220"
+        >
+        <p>Price: ₹30</p>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>About the Canteen</h2>
+      <p>Fresh food for our campus community.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Cravings</p>
+  </footer>
+</body>
+</html>
+```
+
+This is a static HTML learning example. A real ordering system also
+needs application logic, backend APIs, data storage, authentication, and
+payment integration.
+
+------------------------------------------------------------------------
+
+## 29. Interview Questions and Answers
+
+### Fundamentals
+
+**1. What is HTML?**
+
+HTML stands for HyperText Markup Language. It describes the structure
+and meaning of web content.
+
+**2. Is HTML a programming language?**
+
+No. HTML is a markup language because it structures content rather than
+expressing general-purpose computational logic.
+
+**3. What is an HTML element?**
+
+An element is a document component represented by markup, usually
+including a start tag, content, and an end tag. Void elements do not
+have end tags.
+
+**4. What is the difference between a tag and an element?**
+
+A tag is the markup syntax such as `<p>`. An element is the complete
+document component, such as `<p>Hello</p>`.
+
+**5. What is an attribute?**
+
+An attribute provides additional information or configuration for an
+element, such as `href` on an anchor.
+
+**6. What is `<!DOCTYPE html>`?**
+
+It is the doctype declaration that tells the browser to use standards
+mode for modern HTML.
+
+**7. What is the purpose of the `head` element?**
+
+It contains document metadata and references to resources such as
+stylesheets and icons.
+
+**8. What is the purpose of the `body` element?**
+
+It contains the document content intended to be rendered as the page.
+
+### Elements and semantics
+
+**9. What are void elements?**
+
+Void elements cannot contain child content and do not have closing tags.
+Examples include `img`, `br`, `hr`, `input`, and `meta`.
+
+**10. What is the difference between `div` and `span`?**
+
+Both are generic containers. `div` is commonly used for flow-level
+grouping, while `span` is commonly used for phrasing content. CSS can
+change their display behaviour.
+
+**11. What is semantic HTML?**
+
+Semantic HTML uses elements whose names describe the purpose or meaning
+of their content, such as `nav`, `main`, and `article`.
+
+**12. What is the difference between `strong` and `b`?**
+
+`strong` indicates strong importance. `b` draws attention without
+indicating the same level of importance.
+
+**13. What is the difference between `em` and `i`?**
+
+`em` marks stress emphasis. `i` marks text set apart from normal prose,
+such as a technical term or phrase in another language.
+
+**14. Why is the `alt` attribute important?**
+
+It provides a text alternative for an image when the image cannot be
+seen or loaded. Its content should reflect the image's purpose in
+context.
+
+### Links, images and tables
+
+**15. What is the difference between an absolute URL and a relative
+URL?**
+
+An absolute URL identifies a resource using a full URL. A relative URL
+is resolved in relation to the current document or base URL.
+
+**16. Why should images have width and height attributes?**
+
+They help the browser determine the image's dimensions early and reserve
+layout space, reducing unexpected layout shifts.
+
+**17. What is the purpose of `target="_blank"`?**
+
+It requests that a link open in a new browsing context, usually a new
+tab or window.
+
+**18. What is the purpose of `rel="noopener noreferrer"`?**
+
+`noopener` prevents the opened page from receiving access to the opener
+through `window.opener`. `noreferrer` also suppresses the referrer
+information.
+
+**19. When should HTML tables be used?**
+
+Use tables to present data with meaningful row and column relationships,
+not to lay out a page.
+
+**20. What are `colspan` and `rowspan`?**
+
+They specify how many columns or rows a table cell spans.
+
+### Forms and advanced HTML
+
+**21. What is the difference between GET and POST?**
+
+GET requests data and commonly places form values in the URL query
+string. POST sends form data in the request body and is commonly used
+for operations that submit or change data.
+
+**22. Why should every form control have a label?**
+
+Labels help users understand the purpose of controls and improve
+interaction for assistive technologies.
+
+**23. What is the difference between `disabled` and `readonly`?**
+
+A disabled control is generally not focusable and is not submitted with
+the form. A readonly control cannot be edited but can generally receive
+focus and be submitted.
+
+**24. What is the purpose of the `required` attribute?**
+
+It indicates that a supported form control must have a value before
+normal form submission can proceed.
+
+**25. What is an iframe?**
+
+An iframe embeds another HTML page or browsing context inside the
+current page.
+
+**26. What is the DOM?**
+
+The Document Object Model represents a document as a tree of objects
+that scripts can inspect and manipulate.
+
+**27. What is the purpose of the `meta viewport` element?**
+
+It configures the layout viewport so pages can be displayed
+appropriately on mobile devices.
+
+**28. What is the difference between `async` and `defer`?**
+
+Both allow classic external scripts to download without blocking HTML
+parsing. `defer` executes after parsing and preserves order among
+deferred scripts; `async` executes as soon as ready, without guaranteed
+order.
+
+**29. What is accessibility in HTML?**
+
+It is the practice of making web content and controls usable by people
+with different abilities, using semantic structure, labels, text
+alternatives, keyboard support, and other techniques.
+
+**30. What is the purpose of the `template` element?**
+
+It holds HTML that is not rendered immediately. Scripts can clone and
+insert its contents when needed.
+
+------------------------------------------------------------------------
+
+## 30. Practice Exercises
+
+Try these exercises without copying a complete solution first.
+
+### Beginner
+
+-   [ ] Create a basic HTML document.
+-   [ ] Add all six heading levels.
+-   [ ] Write paragraphs with strong and emphasized text.
+-   [ ] Create ordered, unordered, and description lists.
+-   [ ] Add external and internal links.
+-   [ ] Insert an image with meaningful alternative text.
+
+### Intermediate
+
+-   [ ] Create a student timetable using a table.
+-   [ ] Build a registration form with labels.
+-   [ ] Use radio buttons, checkboxes, select and textarea.
+-   [ ] Structure a page using semantic elements.
+-   [ ] Add audio or video with controls.
+-   [ ] Create a responsive image using `srcset`.
+
+### Advanced
+
+-   [ ] Build a multi-page website with reusable navigation.
+-   [ ] Create a dialog and a disclosure widget.
+-   [ ] Use a template element with JavaScript.
+-   [ ] Create a custom element.
+-   [ ] Test the page using only a keyboard.
+-   [ ] Validate HTML and fix accessibility issues.
+
+------------------------------------------------------------------------
+
+## 31. Learning Roadmap
+
+Follow the topics in order and practise each one in a small project.
+
+``` text
+HTML LEARNING ROADMAP
+|
++-- LEVEL 1: FOUNDATIONS
+|   +-- What is HTML?
+|   +-- Document structure
+|   +-- Tags, elements and attributes
+|   +-- Headings and paragraphs
+|
++-- LEVEL 2: CONTENT
+|   +-- Text formatting
+|   +-- Lists
+|   +-- Links
+|   +-- Images
+|   +-- Tables
+|
++-- LEVEL 3: USER INPUT
+|   +-- Forms
+|   +-- Input types
+|   +-- Validation attributes
+|
++-- LEVEL 4: MODERN HTML
+|   +-- Semantic HTML
+|   +-- Multimedia
+|   +-- Metadata
+|   +-- Interactive elements
+|
++-- LEVEL 5: PROFESSIONAL PRACTICE
+|   +-- Accessibility
+|   +-- Security basics
+|   +-- Performance
+|   +-- Validation and best practices
+|
++-- LEVEL 6: PROJECTS
+    +-- Profile page
+    +-- Timetable
+    +-- Registration form
+    +-- Canteen menu
+```
+
+### Suggested study routine
+
+1.  Read one concept.
+2.  Type the example yourself in VS Code.
+3.  Run it in a browser.
+4.  Change the code and observe the result.
+5.  Complete the related exercise.
+6.  Commit your notes and project changes to GitHub.
+
+------------------------------------------------------------------------
+
+## 32. References
+
+Use official documentation as your primary reference.
+
+-   [MDN Web Docs --
+    HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
+-   [MDN HTML Elements
+    Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
+-   [WHATWG HTML Living Standard](https://html.spec.whatwg.org/)
+-   [W3C -- Web Accessibility Initiative](https://www.w3.org/WAI/)
+-   [W3C Nu HTML Checker](https://validator.w3.org/nu/)
+
+------------------------------------------------------------------------
+
+**End of HTML Learning Guide**
+
+Keep practising by building real pages. Understanding HTML comes from
+writing, testing, inspecting, and improving your own markup.
 
